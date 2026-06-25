@@ -1,0 +1,45 @@
+name: CI
+
+# Compiles the sources and builds the JAR on every push / pull request,
+# uploading the JAR as a build artifact (no release is published here).
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['v*']   # tag pushes are handled by release.yml
+  pull_request:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Compile sources
+        run: |
+          mkdir -p build/classes
+          CP=$(printf '%s:' lib/*.jar)
+          find src -name '*.java' > sources.txt
+          echo "Compiling $(wc -l < sources.txt) source files..."
+          javac -encoding UTF-8 -source 1.7 -target 1.7 -nowarn -cp "$CP" -d build/classes @sources.txt
+
+      - name: Package JAR
+        run: |
+          mkdir -p release
+          jar cf release/eMudhraRDSA.jar -C build/classes .
+          ls -la release
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eMudhraRDSA-jar
+          path: release/eMudhraRDSA.jar

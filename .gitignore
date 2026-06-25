@@ -1,0 +1,20 @@
+# Build output
+/build/
+/dist/
+/release/
+*.class
+
+# Logs
+/logs/
+*.log
+
+# NetBeans private config
+/nbproject/private/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+
+# Scratch
+sources.txt
+RELEASE_BODY.md
