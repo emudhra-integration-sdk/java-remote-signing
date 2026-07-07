@@ -21,6 +21,11 @@ public class RDSAInputBuilder extends RDSAInput {
         return new RDSAInputBuilder(docBase64);
     }
 
+    public RDSAInputBuilder setPdfPassword(String pdfPassword) {
+        this.pdfPassword = pdfPassword;
+        return this;
+    }
+
     public RDSAInputBuilder setContentSearch(ContentSearch contentSearch) {
         this.contentSearch = contentSearch;
         return this;

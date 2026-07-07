@@ -203,7 +203,9 @@ public class RemoteSigning {
                 String pagenumber = input.getPageNumbers();
 //                    String tempFilePath = tempFolder + File.separator + transactionID + "_" + docID + ".pdf";
                 byte[] decodePDF = Base64.decode(input.getDocBase64());
-                PdfReader reader = new PdfReader(decodePDF);
+                PdfReader reader = RDSAUtility.isNullOrWhitespace(input.getPdfPassword())
+                        ? new PdfReader(decodePDF)
+                        : new PdfReader(decodePDF, input.getPdfPassword().getBytes());
                 try {
 
 //                        FileOutputStream fos = new FileOutputStream(tempFilePath);

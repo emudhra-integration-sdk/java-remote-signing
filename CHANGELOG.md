@@ -8,7 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Per-release notes (with the list of commits) are also generated automatically on
 the [GitHub Releases](../../releases) page by the build workflow.
 
-## [Unreleased]
+## [1.1.0]
+
+### Added
+- Support for signing password-protected (encrypted) PDFs. Supply the PDF
+  password via `RDSAInputBuilder.setPdfPassword(...)`.
+
+## [1.0.0]
 
 ### Changed
 - **Open-sourced** the project under the **GNU AGPL-3.0**.

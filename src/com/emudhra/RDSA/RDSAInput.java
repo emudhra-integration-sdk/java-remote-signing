@@ -18,6 +18,8 @@ public class RDSAInput {
 
     @SerializedName("docBase64")
     protected String docBase64;
+    @SerializedName("pdfPassword")
+    protected String pdfPassword;
     @SerializedName("certifiedByBar")
     public boolean certifiedByBar= false;
     @SerializedName("searchString")
@@ -183,6 +185,10 @@ public class RDSAInput {
 
     public String getDocBase64() {
         return docBase64;
+    }
+
+    public String getPdfPassword() {
+        return pdfPassword;
     }
 
     public String getSignedBy() {
