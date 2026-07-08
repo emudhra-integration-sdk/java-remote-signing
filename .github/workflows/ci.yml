@@ -31,6 +31,8 @@ jobs:
           find src -name '*.java' > sources.txt
           echo "Compiling $(wc -l < sources.txt) source files..."
           javac -encoding UTF-8 -source 1.7 -target 1.7 -nowarn -cp "$CP" -d build/classes @sources.txt
+          # Bundle non-class resources (iText fonts, error localizations, cmaps).
+          ( cd src && find . -type f ! -name '*.java' ! -name '*.form' -exec cp --parents {} ../build/classes/ \; )
 
       - name: Package JAR
         run: |

@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Per-release notes (with the list of commits) are also generated automatically on
 the [GitHub Releases](../../releases) page by the build workflow.
 
+## [1.1.1]
+
+### Fixed
+- Signing failed with `No message found for 1.not.found.as.resource` because the
+  build bundled only `.class` files. The JAR now also includes iText's non-class
+  resources (font `.afm` files, error localizations, cmaps).
+
 ## [1.1.0]
 
 ### Added

@@ -67,6 +67,8 @@ mkdir -p build/classes dist
 CP=$(printf '%s:' lib/*.jar)
 find src -name '*.java' > sources.txt
 javac -encoding UTF-8 -source 1.7 -target 1.7 -cp "$CP" -d build/classes @sources.txt
+# Bundle iText's non-class resources (fonts, localizations, cmaps):
+( cd src && find . -type f ! -name '*.java' ! -name '*.form' -exec cp --parents {} ../build/classes/ \; )
 jar cf dist/eMudhraRDSA.jar -C build/classes .
 ```
 
